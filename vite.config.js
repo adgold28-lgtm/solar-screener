@@ -25,6 +25,10 @@ function headFor(route) {
     `<meta property="og:description" content="${esc(route.description)}" />`,
     `<meta property="og:url" content="${url}" />`,
     `<meta name="twitter:card" content="summary" />`,
+    route.image ? `<meta property="og:image" content="${SITE_URL}${route.image}" />` : null,
+    route.image ? `<meta property="og:image:width" content="${AUTHOR.headshot.size}" />` : null,
+    route.image ? `<meta property="og:image:height" content="${AUTHOR.headshot.size}" />` : null,
+    route.image ? `<meta property="og:image:alt" content="${esc(route.imageAlt)}" />` : null,
     jsonLd
       ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>`
       : null,
@@ -79,10 +83,16 @@ function seo() {
         fs.mkdirSync(dir, { recursive: true })
         fs.writeFileSync(path.join(dir, 'index.html'), fill(template, route))
       }
-      const urls = ROUTES.map(r => `  <url><loc>${canonicalUrl(r.path)}</loc></url>`).join('\n')
+      // Image sitemap extension: a route's photograph is listed under its page.
+      const urls = ROUTES.map(r => {
+        const image = r.image
+          ? `<image:image><image:loc>${SITE_URL}${r.image}</image:loc></image:image>`
+          : ''
+        return `  <url><loc>${canonicalUrl(r.path)}</loc>${image}</url>`
+      }).join('\n')
       fs.writeFileSync(
         path.join(outDir, 'sitemap.xml'),
-        `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
+        `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urls}\n</urlset>\n`,
       )
       fs.writeFileSync(
         path.join(outDir, 'robots.txt'),

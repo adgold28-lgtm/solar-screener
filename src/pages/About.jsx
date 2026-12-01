@@ -3,13 +3,29 @@ import { ExternalLink } from 'lucide-react'
 import { AUTHOR, EXPERTMATCH_URL } from '../seo/site'
 
 // About the person who built Solar Screener, their other project, and where
-// else to find them. The bio states only what the author has told us; add
-// employers, dates or credentials only when they supply them.
+// else to find them. Every fact in the bio comes from the short bio on the
+// author's own site (asherdeangoldstein.com/about); keep the two in step and
+// add nothing the author has not published there.
 export default function About() {
   return (
     <div className="max-w-2xl mx-auto px-6 py-16">
-      <h1 className="text-3xl font-bold text-gray-100 mb-2">About {AUTHOR.name}</h1>
-      <p className="text-gray-500 mb-10">Builder of Solar Screener. Founder of ExpertMatch.</p>
+      <div className="flex items-center gap-5 mb-10">
+        <picture className="shrink-0">
+          <source type="image/webp" srcSet={AUTHOR.headshot.webp} />
+          <img
+            src={AUTHOR.headshot.jpg}
+            alt={`${AUTHOR.name}, who built Solar Screener`}
+            width={AUTHOR.headshot.size}
+            height={AUTHOR.headshot.size}
+            decoding="async"
+            className="block w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover border border-border"
+          />
+        </picture>
+        <div>
+          <h1 className="text-3xl font-bold text-gray-100 mb-2">About {AUTHOR.name}</h1>
+          <p className="text-gray-500">Builder of Solar Screener. Founder of ExpertMatch.</p>
+        </div>
+      </div>
 
       <div className="space-y-6">
         <section className="card p-6">
@@ -25,12 +41,16 @@ export default function About() {
             <p>
               His work is in applied AI. He is the founder of ExpertMatch, an expert network
               where an AI agent sources the expert, runs the outreach and schedules the call for
-              private equity, consulting and law firm teams.
+              private equity, consulting and law firm teams. In fall 2026 he is a Strategy,
+              Operations &amp; Technology Intern at Simmons Foods in Northwest Arkansas, where
+              he built an AI pilot for plant supervisors.
             </p>
             <p>
-              Asher has consulting experience and a standing interest in agricultural business
-              and strategy. Solar Screener sits where those meet: what land is worth, what
-              energy on it could earn, and how to make the decision with real numbers.
+              Asher is a Colby College student (Class of 2028) majoring in environmental policy,
+              and co-leads the Colby Consulting Group. His interest is where strategy,
+              operations, technology and agriculture meet. Solar Screener sits there too: what
+              land is worth, what energy on it could earn, and how to make the decision with
+              real numbers.
             </p>
           </div>
         </section>

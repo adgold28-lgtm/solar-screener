@@ -15,9 +15,15 @@ export const AUTHOR = {
   name: 'Asher Goldstein',
   // The author's own site: the home of their bio, writing and photographs.
   website: 'https://asherdeangoldstein.com',
+  // The full name the author's own site uses.
+  fullName: 'Asher Dean Goldstein',
+  // Served from /public.
+  headshot: { jpg: '/asher-goldstein-headshot.jpg', webp: '/asher-goldstein-headshot-480.webp', size: 800 },
+  // Same profile URLs as the author's own site (confirmed by the author 2026-12-01).
   links: [
-    { label: 'LinkedIn', href: 'https://linkedin.com/in/asherdeangoldstein' },
-    { label: 'Substack', href: 'https://substack.com/@ashergoldstein' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/asherdgoldstein/' },
+    { label: 'Substack', href: 'https://asherdeangoldstein.substack.com/' },
+    { label: 'X', href: 'https://x.com/asherdeangold' },
     { label: 'GitHub', href: 'https://github.com/adgold28-lgtm' },
   ],
 }
@@ -37,6 +43,8 @@ export const ROUTES = [
     description:
       'About Asher Goldstein, who built Solar Screener and founded ExpertMatch. His work spans applied AI, consulting, and agricultural business and strategy.',
     heading: 'About Asher Goldstein',
+    image: AUTHOR.headshot.jpg,
+    imageAlt: 'Asher Goldstein, who built Solar Screener',
   },
   {
     path: '/developer',
@@ -73,17 +81,20 @@ export function canonicalUrl(path) {
   return path === '/' ? `${SITE_URL}/` : `${SITE_URL}${path}`
 }
 
-const PERSON_ID = `${SITE_URL}/about#asher-goldstein`
+// The same @id the author's own site gives its Person node, so a crawler merges
+// what the three sites say into one entity.
+const PERSON_ID = `${AUTHOR.website}/#person`
 
-// schema.org Person. `url` is the About page, the page that is actually about
-// the person; `sameAs` lists the personal site, the profiles and the About page
-// of the other project.
+// schema.org Person. `url` is the author's own site; `sameAs` lists the
+// profiles and the two About pages.
 const personNode = {
   '@type': 'Person',
   '@id': PERSON_ID,
   name: AUTHOR.name,
-  url: canonicalUrl('/about'),
-  sameAs: [AUTHOR.website, ...AUTHOR.links.map(l => l.href), `${EXPERTMATCH_URL}/about`],
+  alternateName: AUTHOR.fullName,
+  url: `${AUTHOR.website}/`,
+  image: `${SITE_URL}${AUTHOR.headshot.jpg}`,
+  sameAs: [...AUTHOR.links.map(l => l.href), canonicalUrl('/about'), `${EXPERTMATCH_URL}/about`],
 }
 
 /** JSON-LD for a route, or null. Only the home and About pages carry any. */
