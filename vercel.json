@@ -1,5 +1,9 @@
 {
   "rewrites": [
+    { "source": "/about", "destination": "/about/index.html" },
+    { "source": "/developer", "destination": "/developer/index.html" },
+    { "source": "/owner", "destination": "/owner/index.html" },
+    { "source": "/faq", "destination": "/faq/index.html" },
     { "source": "/((?!api).*)", "destination": "/index.html" }
   ]
 }

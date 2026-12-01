@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight, Zap, TrendingUp, MapPin, BarChart2, Shield, Database } from 'lucide-react'
+import { AUTHOR } from '../seo/site'
 
 const PATHS = [
   {
@@ -34,11 +35,16 @@ export default function Home() {
           Powered by NREL PVWatts v8
         </div>
         <h1 className="text-4xl sm:text-5xl font-bold text-gray-50 mb-4 leading-tight">
+          <span className="block text-sm font-medium text-gray-500 tracking-wide mb-3">
+            Solar Screener by {AUTHOR.name}
+          </span>
           Solar Feasibility,<br />
           <span className="text-solar-400">Grounded in Real Data</span>
         </h1>
         <p className="text-gray-400 text-lg max-w-xl mx-auto">
-          Screen sites and model project economics using solar irradiance and utility rate data pulled for your specific location.
+          Built by{' '}
+          <Link to="/about" className="text-gray-200 hover:text-solar-400 transition-colors">{AUTHOR.name}</Link>,
+          Solar Screener screens sites and models project economics using solar irradiance and utility rate data pulled for your specific location.
         </p>
       </div>
 
