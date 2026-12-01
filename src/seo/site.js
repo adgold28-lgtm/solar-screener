@@ -21,7 +21,7 @@ export const AUTHOR = {
   headshot: { jpg: '/asher-goldstein-headshot.jpg', webp: '/asher-goldstein-headshot-480.webp', size: 800 },
   // Same profile URLs as the author's own site (confirmed by the author 2026-12-01).
   links: [
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/asherdgoldstein/' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/asherdeangoldstein/' },
     { label: 'Substack', href: 'https://asherdeangoldstein.substack.com/' },
     { label: 'X', href: 'https://x.com/asherdeangold' },
     { label: 'GitHub', href: 'https://github.com/adgold28-lgtm' },
